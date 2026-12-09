@@ -22,7 +22,12 @@ def calculate_tfidf(texts: List[str]) -> pd.DataFrame:
     Returns:
     DataFrame: A DataFrame representing the TF-IDF model.
     """
-    
+    vectorizer = TfidfVectorizer()
+    tfidf_matrix = vectorizer.fit_transform(texts)
+
+    # Rows = documents, columns = words, values = TF-IDF scores (0..1)
+    df = pd.DataFrame(tfidf_matrix.toarray(), columns=vectorizer.get_feature_names_out())
+
     return df
 
 
@@ -32,4 +37,3 @@ if __name__ == "__main__":
              "Your duty words of the heart",
              "The Bag full of strings"]
     print(calculate_tfidf(texts))
-    
