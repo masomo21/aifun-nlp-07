@@ -26,11 +26,17 @@ def clean_and_tokenize(text: str) -> List[str]:
     Returns:
     list: A list of tokens (words).
     """
-   
+    # Lowercase, then replace every punctuation mark with a space
+    # (a space, not '', so "word,word" still splits into two tokens)
+    text = text.lower()
+    text = re.sub(r'[^\w\s]', ' ', text)
+
+    # Split on whitespace; an empty or punctuation-only string gives []
+    tokens = text.split()
+
     return tokens
 
 
 if __name__ == "__main__":
     print(clean_and_tokenize("Cleans the input text by removing punctuation and converting it to lowercase, \
     then tokenizes it into individual words."))
-
