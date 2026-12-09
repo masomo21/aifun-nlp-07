@@ -46,7 +46,17 @@ def train_word2vec(sentences: List[List[str]]) -> Word2Vec:
     Word2Vec: A trained Word2Vec model.
     """
     # Initialize and train the Word2Vec model
-   
+    model = Word2Vec(
+        sentences=sentences,
+        vector_size=50,   # small vectors for a tiny corpus
+        window=3,         # up to 3 words on each side are context
+        min_count=1,      # keep every word: the corpus is very small
+        sg=1,             # skip-gram works better on small datasets
+        workers=1,        # one thread + a seed = repeatable results
+        seed=42,
+        epochs=100,       # many passes, because there is little text
+    )
+
     return model
 
 
@@ -80,7 +90,12 @@ def find_similar_words(model: Word2Vec, word: str) -> List[Tuple[str, float]]:
     Returns:
     list: A list of tuples with similar words and their similarity scores.
     """
-    return model
+    # A word the model has never seen has no vector
+    if word not in model.wv.key_to_index:
+        return []
+
+    # Top 5 words by cosine similarity: list of (word, score)
+    return model.wv.most_similar(word, topn=5)
 
 
 # Train Word2Vec model on the sentences
