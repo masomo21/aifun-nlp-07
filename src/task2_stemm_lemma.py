@@ -5,6 +5,7 @@ from typing import List, Dict, Any
 # Download required resources
 nltk.download('punkt')
 nltk.download('wordnet')
+nltk.download('omw-1.4')
 
 
 def stem_and_lemmatize(tokens: List[str]) -> Dict[str, List[str]]:
@@ -24,7 +25,16 @@ def stem_and_lemmatize(tokens: List[str]) -> Dict[str, List[str]]:
     Returns:
     dict: A dictionary with original, stemmed, and lemmatized tokens.
     """
-    
+    stemmer = PorterStemmer()
+    lemmatizer = WordNetLemmatizer()
+
+    # Stemming cuts suffixes by rules: 'running' -> 'run', 'easily' -> 'easili'
+    stemmed = [stemmer.stem(token) for token in tokens]
+
+    # Lemmatization looks words up in WordNet (as nouns by default):
+    # 'cats' -> 'cat', 'jumps' -> 'jump', 'running' stays 'running'
+    lemmatized = [lemmatizer.lemmatize(token) for token in tokens]
+
     return {
         "original": tokens,
         "stemmed": stemmed,
