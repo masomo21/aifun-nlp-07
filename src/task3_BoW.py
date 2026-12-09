@@ -21,7 +21,12 @@ def bag_of_words(texts: List[str]) -> pd.DataFrame:
     Returns:
     DataFrame: A DataFrame representing the Bag of Words model.
     """
-    
+    vectorizer = CountVectorizer()
+    bow_matrix = vectorizer.fit_transform(texts)
+
+    # Rows = documents, columns = words, values = word counts
+    df = pd.DataFrame(bow_matrix.toarray(), columns=vectorizer.get_feature_names_out())
+
     return df
 
 
@@ -31,4 +36,3 @@ if __name__ == "__main__":
              "Your duty words of the heart",
              "The Bag full of strings"]
     print(bag_of_words(texts))
-    
